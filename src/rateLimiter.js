@@ -30,7 +30,7 @@ function rateLimiter({ capacity, refillPerSec }) {
         return res.status(429).json({ error: 'Too many requests' });
       }
       next();
-    } catch (err) {
+    } catch  {
       next(); // fail open: if Redis is down, don't block users
     }
   };

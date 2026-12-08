@@ -9,6 +9,12 @@
     "test": "jest --runInBand --coverage",
     "lint": "eslint ."
   },
+  "jest": {
+  "testEnvironment": "node",
+  "setupFiles": ["<rootDir>/tests/setup.js"],
+  "testTimeout": 15000,
+  "collectCoverageFrom": ["src/**/*.js", "!src/server.js", "!src/worker.js"]
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -19,5 +25,13 @@
     "helmet": "^8.3.0",
     "pg": "^8.23.1",
     "redis": "^4.7.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2"
   }
+  
 }
